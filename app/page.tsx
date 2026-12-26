@@ -1,3 +1,4 @@
+import Image from "next/image";
 import HeroTitle from "./components/HeroTitle";
 import Globe from "./components/Globe";
 import Plane from "./components/Plane";
@@ -29,8 +30,14 @@ export default function Home() {
         <Destinations />
         <Steps />
         <footer className="mt-24 border-t border-white/10 px-6 py-14 text-center">
-          <img src="/mt-logo.svg" alt="MT" className="mx-auto h-24 w-24" />
-          <p className="mt-5 text-sm leading-7 text-white/55">این سایت دولتی نیست و به دولت آمریکا وابستگی ندارد.</p>
+        <Image
+  src="/mt-logo.svg"
+  alt="MT"
+  width={96}
+  height={96}
+  className="mx-auto h-24 w-24"
+/>
+          <p className="mt-5 text-sm leading-7 text-white/55">Mikaeil Talebi</p>
         </footer>
       </div>
     </main>

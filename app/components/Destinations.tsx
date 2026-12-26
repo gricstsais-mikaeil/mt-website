@@ -1,5 +1,5 @@
 "use client";
-
+import Image from "next/image";
 import { useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -34,7 +34,13 @@ export default function Destinations() {
     <section ref={box} aria-label="دیدنی‌های آمریکا" className="relative overflow-hidden motion-safe:h-screen">
       {photos.map((photo, i) => (
         <figure key={photo.src} className="slide relative h-screen motion-safe:absolute motion-safe:inset-0">
-          <img src={photo.src} alt={photo.name} className="h-full w-full object-cover" />
+          <Image
+  src={photo.src}
+  alt={photo.name}
+  fill
+  sizes="100vw"
+  className="object-cover"
+/>
           <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-[#040B22] via-[#040B22]/10 to-[#040B22]/30" />
           <figcaption className="absolute inset-x-0 bottom-0 flex flex-wrap items-end justify-between gap-6 p-6 pb-14 md:p-16">
             <div>

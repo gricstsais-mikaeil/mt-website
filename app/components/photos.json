@@ -1,0 +1,30 @@
+[
+  {
+    "name": "مجسمه آزادی",
+    "state": "نیویورک",
+    "src": "/usa/1.jpg",
+    "credit": "King of Hearts · CC BY-SA 3.0",
+    "link": "https://commons.wikimedia.org/wiki/File:Lower_Manhattan_from_Jersey_City_November_2014_panorama_3.jpg"
+  },
+  {
+    "name": "پل گلدن گیت",
+    "state": "سان‌فرانسیسکو، کالیفرنیا",
+    "src": "/usa/2.jpg",
+    "credit": "Rich Niewiroski Jr. · CC BY 2.5",
+    "link": "https://commons.wikimedia.org/wiki/File:GoldenGateBridge-001.jpg"
+  },
+  {
+    "name": "گرند کنیون",
+    "state": "آریزونا",
+    "src": "/usa/3.jpg",
+    "credit": "Chensiyuan · CC BY-SA 4.0",
+    "link": "https://commons.wikimedia.org/wiki/File:Grand_Canyon_view_from_Pima_Point_2010.jpg"
+  },
+  {
+    "name": "دره یوسمیتی",
+    "state": "کالیفرنیا",
+    "src": "/usa/4.jpg",
+    "credit": "Diliff · CC BY-SA 3.0",
+    "link": "https://commons.wikimedia.org/wiki/File:Tunnel_View,_Yosemite_Valley,_Yosemite_NP_-_Diliff.jpg"
+  }
+]

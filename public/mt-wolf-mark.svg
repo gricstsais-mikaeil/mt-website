@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 512 512"
+     fill="none"
+     role="img"
+     aria-labelledby="mt-wolf-title">
+
+  <title id="mt-wolf-title">MT Wolf — Minimal Monolithic Mark</title>
+
+  <!-- Unified wolf silhouette and integrated M geometry -->
+  <path
+    fill="#211D25"
+    fill-rule="evenodd"
+    d="
+      M256 54
+      L307 112
+      L444 48
+      L414 253
+      C404 340 350 411 256 470
+      C162 411 108 340 98 253
+      L68 48
+      L205 112
+      Z
+
+      M256 139
+      L222 177
+      L143 142
+      L164 253
+      C174 316 207 365 256 405
+      C305 365 338 316 348 253
+      L369 142
+      L290 177
+      Z
+    "
+  />
+
+  <!-- Eyes: restrained, angular and inward-facing -->
+  <path
+    fill="#211D25"
+    d="
+      M158 237
+      Q193 211 229 239
+      L207 253
+      Q182 240 158 255
+      Z
+
+      M354 237
+      Q319 211 283 239
+      L305 253
+      Q330 240 354 255
+      Z
+    "
+  />
+
+  <!-- Central bridge: the T is implied by the structural axis -->
+  <path
+    fill="#211D25"
+    d="
+      M220 190
+      H292
+      L278 218
+      H270
+      V315
+      L256 342
+      L242 315
+      V218
+      H234
+      Z
+    "
+  />
+
+  <!-- Minimal muzzle and nose -->
+  <path
+    fill="#211D25"
+    d="
+      M231 350
+      Q256 337 281 350
+      L256 372
+      Z
+    "
+  />
+
+</svg>

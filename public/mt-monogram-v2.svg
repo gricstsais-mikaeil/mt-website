@@ -1,0 +1,145 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 160 160"
+     fill="none"
+     role="img"
+     aria-label="MT geometric liquid glass monogram">
+
+  <defs>
+    <linearGradient id="mt-glass" x1="25" y1="22" x2="137" y2="143" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F5FFFF"/>
+      <stop offset=".18" stop-color="#B9F4FF"/>
+      <stop offset=".43" stop-color="#A99AFF"/>
+      <stop offset=".7" stop-color="#7463E8"/>
+      <stop offset="1" stop-color="#75F0D5"/>
+    </linearGradient>
+
+    <linearGradient id="mt-edge" x1="34" y1="30" x2="126" y2="132" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFFFFF"/>
+      <stop offset=".3" stop-color="#A7EFFF"/>
+      <stop offset=".68" stop-color="#A28BFF"/>
+      <stop offset="1" stop-color="#75F4D8"/>
+    </linearGradient>
+
+    <linearGradient id="mt-side" x1="45" y1="40" x2="112" y2="125" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#DDFBFF" stop-opacity=".72"/>
+      <stop offset=".5" stop-color="#8F7CF5" stop-opacity=".2"/>
+      <stop offset="1" stop-color="#5EE6D1" stop-opacity=".62"/>
+    </linearGradient>
+
+    <radialGradient id="mt-center-light" cx="0" cy="0" r="1"
+      gradientTransform="translate(80 77) rotate(90) scale(48)">
+      <stop stop-color="#FFFFFF" stop-opacity=".34"/>
+      <stop offset="1" stop-color="#A18BFF" stop-opacity="0"/>
+    </radialGradient>
+
+    <filter id="mt-soft-glow" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <filter id="mt-shadow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="2.5"/>
+    </filter>
+  </defs>
+
+  <!-- Subtle ambient illumination -->
+  <path
+    d="M29 119V49C29 35 46 29 55 40L80 70L105 40C114 29 131 35 131 49V119"
+    stroke="#8E7AFF"
+    stroke-opacity=".35"
+    stroke-width="19"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    filter="url(#mt-soft-glow)"
+  />
+
+  <!-- M: outer structural ribbon -->
+  <path
+    d="M30 121V48C30 37 43 32 51 41L80 75L109 41C117 32 130 37 130 48V121"
+    stroke="url(#mt-glass)"
+    stroke-width="12"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+
+  <!-- T: integrated crossbar -->
+  <path
+    d="M22 47H138"
+    stroke="url(#mt-edge)"
+    stroke-width="12"
+    stroke-linecap="round"
+  />
+
+  <!-- T: central spine -->
+  <path
+    d="M80 47V119"
+    stroke="url(#mt-glass)"
+    stroke-width="12"
+    stroke-linecap="round"
+  />
+
+  <!-- Optical depth at the intersections -->
+  <path
+    d="M51 42L80 76L109 42"
+    stroke="url(#mt-side)"
+    stroke-width="4"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+
+  <path
+    d="M80 54V111"
+    stroke="#FFFFFF"
+    stroke-opacity=".42"
+    stroke-width="2"
+    stroke-linecap="round"
+  />
+
+  <!-- Reflected highlights -->
+  <path
+    d="M36 53V111"
+    stroke="#FFFFFF"
+    stroke-opacity=".72"
+    stroke-width="2"
+    stroke-linecap="round"
+  />
+
+  <path
+    d="M124 53V111"
+    stroke="#B8FFF3"
+    stroke-opacity=".7"
+    stroke-width="2"
+    stroke-linecap="round"
+  />
+
+  <path
+    d="M29 47H131"
+    stroke="#FFFFFF"
+    stroke-opacity=".58"
+    stroke-width="2"
+    stroke-linecap="round"
+  />
+
+  <!-- Central glass refraction -->
+  <ellipse
+    cx="80"
+    cy="77"
+    rx="24"
+    ry="27"
+    fill="url(#mt-center-light)"
+  />
+
+  <path
+    d="M70 66L80 78L90 66"
+    stroke="#FFFFFF"
+    stroke-opacity=".82"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+
+  <circle cx="80" cy="78" r="2.8" fill="#F4FFFF"/>
+</svg>

@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 512 512"
+     fill="none"
+     role="img"
+     aria-labelledby="title">
+
+  <title id="title">MT Wolf — Monochrome Brand Mark</title>
+
+  <defs>
+    <linearGradient id="fur-edge" x1="120" y1="70" x2="390" y2="430">
+      <stop stop-color="#343039"/>
+      <stop offset="1" stop-color="#17151B"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Unified wolf silhouette -->
+  <path
+    fill="url(#fur-edge)"
+    d="
+      M82 54
+      L184 108
+      L220 91
+      L256 126
+      L292 91
+      L328 108
+      L430 54
+      L401 250
+      C393 322 354 382 256 462
+      C158 382 119 322 111 250
+      Z
+    "
+  />
+
+  <!-- Soft negative-space face -->
+  <path
+    fill="#FFFFFF"
+    d="
+      M125 120
+      L184 149
+      L221 132
+      L256 170
+      L291 132
+      L328 149
+      L387 120
+      L364 247
+      C355 307 321 356 256 410
+      C191 356 157 307 148 247
+      Z
+    "
+  />
+
+  <!-- Inner ear details -->
+  <path fill="#29252E" d="M123 94 L176 130 L151 158 Z"/>
+  <path fill="#29252E" d="M389 94 L336 130 L361 158 Z"/>
+
+  <!-- M: integrated into the forehead and brow structure -->
+  <path
+    d="M151 185 L205 157 L256 205 L307 157 L361 185"
+    stroke="#29252E"
+    stroke-width="14"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+
+  <!-- Eyes -->
+  <path
+    fill="#29252E"
+    d="
+      M158 224
+      C181 202 205 202 231 218
+      L209 239
+      C191 230 175 232 158 243
+      Z
+    "
+  />
+  <path
+    fill="#29252E"
+    d="
+      M354 224
+      C331 202 307 202 281 218
+      L303 239
+      C321 230 337 232 354 243
+      Z
+    "
+  />
+
+  <!-- T: integrated into the bridge and muzzle -->
+  <path
+    d="M216 273 H296 M256 273 V334"
+    stroke="#29252E"
+    stroke-width="17"
+    stroke-linecap="round"
+  />
+
+  <!-- Nose -->
+  <path
+    fill="#29252E"
+    d="M236 334 Q256 323 276 334 L256 355 Z"
+  />
+
+  <!-- Cheek and jaw definition -->
+  <path
+    d="M158 267 L184 294 L164 301
+       M354 267 L328 294 L348 301"
+    stroke="#29252E"
+    stroke-width="10"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+
+  <!-- Subtle muzzle separation -->
+  <path
+    d="M224 365 Q256 382 288 365"
+    stroke="#29252E"
+    stroke-width="7"
+    stroke-linecap="round"
+  />
+</svg>

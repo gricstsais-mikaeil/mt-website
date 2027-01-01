@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none" role="img" aria-labelledby="title">
+  <title id="title">MT Wolf Emblem White</title>
+
+  <path
+    fill="#FFFFFF"
+    d="M78 54 183 108 256 62 329 108 434 54 405 260
+       C390 353 333 420 256 469
+       C179 420 122 353 107 260L78 54Z"
+  />
+
+  <path
+    fill="#19161D"
+    d="M123 96 181 126 151 174 123 96Z
+       M389 96 331 126 361 174 389 96Z"
+  />
+
+  <path
+    d="M142 201 195 146 256 203 317 146 370 201"
+    stroke="#19161D"
+    stroke-width="21"
+    stroke-linecap="square"
+    stroke-linejoin="miter"
+  />
+
+  <path
+    fill="#19161D"
+    d="M137 252 211 229 192 253 151 265Z
+       M375 252 301 229 320 253 361 265Z"
+  />
+
+  <path
+    d="M190 311H322 M256 311V382"
+    stroke="#19161D"
+    stroke-width="23"
+    stroke-linecap="square"
+  />
+
+  <path
+    d="M169 327 201 354
+       M343 327 311 354"
+    stroke="#19161D"
+    stroke-width="10"
+    stroke-linecap="round"
+    opacity=".9"
+  />
+
+  <path
+    fill="#FFFFFF"
+    d="M234 390 256 374 278 390 256 410Z"
+  />
+
+  <path
+    d="M256 410V427"
+    stroke="#19161D"
+    stroke-width="8"
+    stroke-linecap="round"
+  />
+</svg>

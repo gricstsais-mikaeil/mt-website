@@ -7,7 +7,9 @@ export const metadata: Metadata = { title: "ثبت‌نام لاتاری" };
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="fa" dir="rtl">
-      <body style={{ fontFamily: "'Estedad Variable', sans-serif" }}>{children}</body>
+      <body className="app-font">
+  {children}
+</body>
     </html>
   );
 }

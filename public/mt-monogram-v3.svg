@@ -1,0 +1,151 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 160 160"
+     fill="none"
+     role="img"
+     aria-label="MT luxury crystal monogram">
+
+  <defs>
+    <linearGradient id="body" x1="25" y1="20" x2="135" y2="145"
+      gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F4F7FA"/>
+      <stop offset=".18" stop-color="#AAB6C5"/>
+      <stop offset=".38" stop-color="#647184"/>
+      <stop offset=".62" stop-color="#303B4C"/>
+      <stop offset=".82" stop-color="#9A9CB9"/>
+      <stop offset="1" stop-color="#D9E7E8"/>
+    </linearGradient>
+
+    <linearGradient id="titanium" x1="35" y1="25" x2="130" y2="130"
+      gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFFFFF"/>
+      <stop offset=".24" stop-color="#D5E4ED"/>
+      <stop offset=".52" stop-color="#8F8CA9"/>
+      <stop offset=".76" stop-color="#B8C6D0"/>
+      <stop offset="1" stop-color="#F0FFFF"/>
+    </linearGradient>
+
+    <linearGradient id="bevel" x1="20" y1="30" x2="140" y2="125"
+      gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFFFFF" stop-opacity=".95"/>
+      <stop offset=".35" stop-color="#B4E7F0" stop-opacity=".45"/>
+      <stop offset=".7" stop-color="#9B8BDB" stop-opacity=".22"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity=".72"/>
+    </linearGradient>
+
+    <linearGradient id="shadow" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#111A29"/>
+      <stop offset="1" stop-color="#414B60"/>
+    </linearGradient>
+
+    <filter id="depth" x="-35%" y="-35%" width="170%" height="180%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="3" result="blur"/>
+      <feOffset dy="5" dx="2" result="offset"/>
+      <feComponentTransfer>
+        <feFuncA type="linear" slope=".45"/>
+      </feComponentTransfer>
+      <feMerge>
+        <feMergeNode/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Architectural M ribbon: recessed depth -->
+  <path
+    d="M31 126V45
+       C31 37 37 32 44 32
+       H49L80 72L111 32H116
+       C123 32 129 37 129 45
+       V126"
+    stroke="url(#shadow)"
+    stroke-width="20"
+    stroke-linecap="square"
+    stroke-linejoin="bevel"
+    transform="translate(2 4)"
+  />
+
+  <!-- M: sculpted glass body -->
+  <path
+    d="M31 126V45
+       C31 37 37 32 44 32
+       H49L80 72L111 32H116
+       C123 32 129 37 129 45
+       V126"
+    stroke="url(#body)"
+    stroke-width="16"
+    stroke-linecap="square"
+    stroke-linejoin="bevel"
+    filter="url(#depth)"
+  />
+
+  <!-- M: polished optical edge -->
+  <path
+    d="M31 119V45
+       C31 37 37 32 44 32
+       H49L80 72L111 32H116
+       C123 32 129 37 129 45
+       V119"
+    stroke="url(#bevel)"
+    stroke-width="1.5"
+    stroke-linejoin="bevel"
+    opacity=".85"
+  />
+
+  <!-- T: precision crossbar -->
+  <path
+    d="M19 39H141"
+    stroke="#182233"
+    stroke-width="19"
+    stroke-linecap="square"
+    transform="translate(0 3)"
+  />
+
+  <path
+    d="M19 39H141"
+    stroke="url(#titanium)"
+    stroke-width="15"
+    stroke-linecap="square"
+  />
+
+  <!-- T: central optical stem -->
+  <path
+    d="M80 39V83"
+    stroke="#182233"
+    stroke-width="19"
+    transform="translate(1 3)"
+  />
+
+  <path
+    d="M80 39V83"
+    stroke="url(#titanium)"
+    stroke-width="15"
+    stroke-linecap="square"
+  />
+
+  <!-- Restrained specular highlights -->
+  <path d="M24 39H136"
+        stroke="#FFFFFF" stroke-width="1"
+        stroke-opacity=".72"/>
+
+  <path d="M36 49V116"
+        stroke="#FFFFFF" stroke-width="1.3"
+        stroke-opacity=".55"/>
+
+  <path d="M124 49V116"
+        stroke="#C9F5FA" stroke-width="1.2"
+        stroke-opacity=".48"/>
+
+  <path d="M80 48V77"
+        stroke="#FFFFFF" stroke-width="1"
+        stroke-opacity=".5"/>
+
+  <!-- Subtle violet / cyan refraction -->
+  <path d="M48 38L80 76"
+        stroke="#B6A8FF" stroke-width="1.4"
+        stroke-opacity=".65"/>
+
+  <path d="M112 38L80 76"
+        stroke="#9CEAF0" stroke-width="1.4"
+        stroke-opacity=".55"/>
+
+</svg>

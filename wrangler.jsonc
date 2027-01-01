@@ -4,7 +4,8 @@
   "name": "mt-website",
   "compatibility_date": "2026-12-17",
   "compatibility_flags": [
-    "global_fetch_strictly_public"
+    "global_fetch_strictly_public",
+    "nodejs_compat"
   ],
   "assets": {
     "directory": ".open-next/assets",
@@ -18,6 +19,11 @@
   ],
   "images": {
     "binding": "IMAGES"
+  },
+  "previews": {
+    "images": {
+      "binding": "IMAGES"
+    }
   },
   "observability": {
     "enabled": true

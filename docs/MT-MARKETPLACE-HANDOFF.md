@@ -286,18 +286,83 @@ Supabase/Postgres remains the main alternative if the owner prefers to adopt
 Postgres, managed authentication, storage, and row-level security from the
 start, accepting an additional vendor and likely production cost sooner.
 
-Before implementation, the owner must approve:
+ChatGPT's independent review on PR #1 also recommended D1 for the current MVP,
+conditional on a small technical vertical slice before the decision is fixed.
+That review is architecture input, not owner approval for cost, merge, or
+deployment.
 
-- D1 versus Supabase/Postgres.
-- Admin authentication method.
-- Notification channel for new orders and customer updates.
-- Domain and whether Marketplace replaces `/`, uses a subdomain, or remains
-  separate from the lottery site.
-- Whether the GitHub repository should remain public.
-- Data-retention and privacy rules for customer contact details and requests.
+### D1/OpenNext compatibility evidence
 
-No paid plan, database, domain, or deployment should be created before that
-approval.
+Verified locally on 2027-01-02:
+
+- Next.js `16.5.3`, `@opennextjs/cloudflare` `^1.21.2`, and Wrangler
+  `^4.177.0` are declared in `package.json`.
+- The installed OpenNext adapter exports `getCloudflareContext`, which is the
+  route-handler/server-side path for accessing Worker bindings such as D1.
+- `next.config.ts` already calls `initOpenNextCloudflareForDev()`.
+- `wrangler.jsonc` currently has no `d1_databases` binding; creating a remote
+  D1 database and adding its ID require owner approval.
+- `npx opennextjs-cloudflare build` succeeded locally and produced
+  `.open-next/worker.js`.
+- Cloudflare's automatic PR preview nevertheless reported failed/not
+  deployed. The cause has not yet been verified from Cloudflare build logs,
+  so preview/deployment readiness remains an open risk.
+
+The D1 vertical slice must prove, in a non-production environment approved by
+the owner: migration, order creation, authorized order read, status update,
+duplicate/idempotency handling, error handling, and rollback or recovery
+expectations. Keep D1-specific code behind a data-access boundary so a future
+Postgres migration is not blocked by domain logic.
+
+### Phase 1 security and data requirements
+
+These requirements came from the PR #1 architecture review and must be part of
+the phase 1 technical design:
+
+- Server-side validation, input length/type limits, and text sanitization.
+- Rate limiting and anti-spam controls on public order creation.
+- Idempotency or duplicate-submission protection for retries/double clicks.
+- Unguessable public tracking identifiers; never expose sequential database
+  IDs as the only customer-facing secret.
+- Order status history and an audit log for administrative events.
+- Least-privilege admin access and server-side authorization for every admin
+  operation. Hiding the admin URL is not a security control.
+- Cloudflare Access may restrict who can reach the admin surface, but it does
+  not replace application authorization, roles, permissions, or session
+  protection.
+- Explicit roles/permissions from the start, even if the MVP has one admin.
+- Separate successful order persistence from notification delivery. Email or
+  message failure must not delete or roll back a saved order; notification
+  attempts, failures, and retries must be recorded.
+- Data-retention, deletion, and customer data-access policy before production
+  personal data is collected.
+- Domain boundaries that allow Provider, Proposal, Delivery, Revision,
+  Dispute, and Payment to be added later without a fundamental rewrite.
+- Business logic in API/service and data layers, not only in UI components.
+
+## Open Architecture Decisions
+
+Status: **Pending owner decision** unless explicitly marked approved.
+
+1. **Database:** Cloudflare D1 versus Supabase/Postgres after the D1 vertical
+   slice and a cost/limit comparison.
+2. **Admin access:** Cloudflare Access, application login, or both; number of
+   admins and required roles.
+3. **Notifications:** email, SMS, messaging app, or a combination; provider,
+   sender domain/number, cost, and retry policy.
+4. **Domain and routing:** Marketplace replaces `/`, uses a subdomain, or
+   remains separate from the lottery site.
+5. **Repository visibility:** keep GitHub repository public or make it
+   private.
+6. **Personal-data policy:** retention period, deletion process, customer
+   access/correction requests, and who may view contact details.
+7. **Cloudflare preview failure:** inspect build logs and fix preview/deploy
+   configuration before any production deployment.
+8. **Anti-spam method:** rate-limit thresholds and whether a challenge such
+   as Turnstile is required at launch.
+
+No paid plan, database, domain, secret, or deployment should be created before
+the relevant owner approval.
 
 ## Roadmap
 

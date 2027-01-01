@@ -105,12 +105,19 @@ the decision.
 
 ### ChatGPT collaboration
 
-ChatGPT is an independent architecture reviewer whose input the product owner
-relays. Do not claim access to the owner's ChatGPT account or conversation
-history. Any future ChatGPT/OpenAI connection must use an officially supported
-route and secure credential storage; never request the owner's ChatGPT
-password, browser cookies, or session. A separate OpenAI API key and billing
-require explicit owner approval before creation.
+GitHub is the intermediary program for collaboration with ChatGPT. Record
+proposals, implementation reports, review requests, structured reviews,
+decisions, validation results, and remaining risks in the relevant issue or
+pull request, and record durable decisions in
+`docs/MT-MARKETPLACE-HANDOFF.md`. If ChatGPT cannot comment in GitHub directly,
+the product owner relays its complete response for recording with attribution.
+
+ChatGPT is an independent architecture reviewer; its recommendation is not
+owner approval. Do not claim access to the owner's ChatGPT account or
+conversation history. Any future ChatGPT/OpenAI connection must use an
+officially supported route and secure credential storage; never request the
+owner's ChatGPT password, browser cookies, email code, or session. A separate
+OpenAI API key and billing require explicit owner approval before creation.
 
 ### Validation and reporting
 

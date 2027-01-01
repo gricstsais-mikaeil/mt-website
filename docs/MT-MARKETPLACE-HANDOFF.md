@@ -43,15 +43,140 @@ permission should be created without the product owner's explicit approval.
 Secrets, passwords, tokens, cookies, and session data must never be placed in
 chat, Git, issues, pull requests, or documentation.
 
-The owner wants to explore connecting the implementation agent to ChatGPT.
-That connection must use an officially supported route. A ChatGPT account
-password, browser cookie, or session must never be shared. At the time of this
-handoff, the implementation environment has no ready ChatGPT connector or
-Sign in with ChatGPT route and cannot read the owner's ChatGPT history. The
-official alternative is a separate OpenAI API connection with its own API key
-and billing, created only after the owner approves the cost and enters the key
-through secure credential storage. Until then, the owner relays ChatGPT's
-review input and material decisions are recorded in this document or GitHub.
+The owner chose **GitHub as the intermediary program** for exchanging
+information between the implementation agent and ChatGPT. A ChatGPT account
+password, browser cookie, email code, or session must never be shared. At the
+time of this handoff, the implementation environment has no ready ChatGPT
+connector or Sign in with ChatGPT route and cannot read the owner's ChatGPT
+history. A separate OpenAI API connection remains a future option only if the
+owner approves its independent cost and enters the key through secure
+credential storage.
+
+### GitHub-mediated exchange protocol
+
+GitHub is the shared, auditable workspace for code, decisions, questions, and
+review. Private chat history is not the source of truth.
+
+#### Roles in the exchange
+
+1. **Owner** sets priorities and approves material product, architecture,
+   cost, merge, and deployment decisions.
+2. **Miki, the implementation agent,** inspects the real repository, creates
+   focused branches and pull requests, writes implementation reports, runs
+   validation, and applies approved corrections.
+3. **ChatGPT, the independent reviewer,** reads the repository, pull request,
+   diff, and handoff; challenges assumptions; identifies risks; and returns a
+   structured review. ChatGPT does not silently change product decisions.
+
+#### Where each kind of information belongs
+
+- **Pull request:** one coherent implementation change, its diff, validation
+  results, risks, review discussion, and approval state.
+- **Issue:** a product question, architecture decision, bug, research task, or
+  work item that is not yet ready to implement.
+- **This handoff:** durable product truth, approved decisions, open decisions,
+  implemented state, architecture, roadmap, and known risks.
+- **`AGENTS.md`:** durable engineering and collaboration rules for future
+  agents.
+- **Commit message:** a short record of what changed and why.
+- **Owner relay:** if ChatGPT cannot comment in GitHub directly, the owner
+  pastes ChatGPT's complete response into the relevant pull request or gives
+  it to Miki to record there with attribution.
+
+Do not put secrets, customer personal data, private account details, or
+unredacted production data in issues, pull requests, commits, or docs.
+
+#### Standard work cycle
+
+1. **Intake:** The owner states the outcome or approves the next phase.
+2. **Inspection:** Miki checks the current branch, working tree, relevant
+   code, existing issues/pull requests, and this handoff before proposing a
+   change.
+3. **Proposal:** For material work, Miki records the problem, options,
+   recommendation, affected files, cost, security/privacy impact, and risks
+   in an issue or pull-request description.
+4. **Review:** ChatGPT reviews the proposal or diff and replies using the
+   review format below.
+5. **Owner decision:** The owner approves, rejects, or changes the proposal.
+   A reviewer's recommendation is not approval by itself.
+6. **Implementation:** Miki works on a focused branch, keeps changes small,
+   and avoids unrelated refactors or visual rewrites.
+7. **Validation:** Miki runs typecheck, lint, relevant tests, and build;
+   checks the diff; and reports exact results and remaining risks.
+8. **Pull request:** Miki opens or updates a pull request against the agreed
+   development branch. The description states summary, scope, validation,
+   risks, screenshots when UI changes, and what is explicitly not included.
+9. **Correction loop:** ChatGPT and the owner review. Miki applies approved
+   corrections on the same branch and replies to each material point with
+   `fixed`, `not applicable`, or `needs owner decision`, plus evidence.
+10. **Merge gate:** Merge only after owner approval and successful required
+    checks. Merging into the development branch is separate from merging to
+    `main`.
+11. **Deployment gate:** Deployment is a separate owner-approved step with a
+    named environment, domain, rollback plan, and post-deployment checks.
+12. **Knowledge update:** After a material decision or release, update this
+    handoff and close or update the related issue/pull request.
+
+#### Message format from Miki to ChatGPT
+
+Every review request should include:
+
+- Context and link to the issue or pull request.
+- Current branch and commit.
+- What was implemented or proposed.
+- Files changed.
+- Validation commands and results.
+- Known risks and unfinished work.
+- Specific questions requiring review.
+- Decisions that remain reserved for the owner.
+
+#### Required review format from ChatGPT
+
+ChatGPT should reply in Persian unless the owner asks otherwise, using:
+
+- **تأیید:** points that are correct and safe to proceed with.
+- **اصلاح لازم:** concrete problems, ordered by severity, with file/line or
+  decision references and a recommended correction.
+- **تصمیم باز:** choices only the owner can make, with options, trade-offs,
+  cost, and a clear recommendation.
+- **ریسک باقی‌مانده:** risks that remain even after corrections.
+
+General praise without checking the diff, current code, security, data model,
+and product scope is not a sufficient review.
+
+#### Decision and disagreement handling
+
+- Evidence from the current repository outranks assumptions from older chats.
+- If ChatGPT's advice conflicts with the code, Miki explains the evidence and
+  consequences instead of silently following either side.
+- If Miki and ChatGPT disagree on architecture, both options and trade-offs
+  are recorded for the owner. The owner decides.
+- Once decided, the decision, date, reason, and consequences are recorded in
+  this handoff. Do not reopen it without new evidence or owner instruction.
+
+#### Branch and release rules
+
+- Development integration branch: `feat/mt-marketplace-mvp` until the owner
+  changes the branching strategy.
+- Use focused branches such as `docs/...`, `feat/...`, `fix/...`, or
+  `chore/...`.
+- Pull requests normally target the development branch, not `main`.
+- `main` is the release branch. Moving Marketplace work to `main` requires a
+  separate owner-approved release pull request.
+- A successful local build is not a deployment. A Cloudflare preview status
+  must be reported exactly as observed; failed or not-deployed previews must
+  not be described as live.
+
+#### Current exchange status
+
+- PR #1 contains the phase-zero handoff, project rules, and README.
+- Miki's review request is recorded on PR #1.
+- The next exchange step is ChatGPT's structured review of PR #1, especially
+  the D1 versus Supabase/Postgres decision, admin authentication, order
+  notifications, and corrections required before phase 1.
+- Cloudflare's automatic preview for PR #1 was reported as failed and not
+  deployed. Investigate that separately before any real deployment; do not
+  treat it as a successful preview.
 
 ## Current implemented state
 

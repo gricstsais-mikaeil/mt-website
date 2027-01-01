@@ -1,36 +1,63 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# MT Marketplace
 
-## Getting Started
+MT Marketplace is a Persian marketplace for services and work. The current
+development branch contains the Soft Liquid Marketplace experience at
+`/preview`, a data-driven catalog of eight categories and 12 active services,
+and a client-side order-draft flow for Quick Tasks and Service Projects.
 
-First, run the development server:
+The root route `/` still contains the older lottery site. The order form does
+not yet send or store requests on a server: there is currently no backend,
+database, authentication, provider account system, admin panel, or payment
+integration. The approved next product step is a manually operated MVP with
+real order submission, database storage, tracking codes, and a secure admin
+panel.
+
+Read [docs/MT-MARKETPLACE-HANDOFF.md](docs/MT-MARKETPLACE-HANDOFF.md) before
+making product or architecture changes. It records implemented behavior,
+approved decisions, open decisions, risks, and the roadmap.
+
+## Stack
+
+- Next.js 16.5.3
+- React 19.3.1
+- TypeScript
+- Tailwind CSS 4
+- GSAP
+- Cloudflare OpenNext and Wrangler
+
+Cloudflare OpenNext is the preferred deployment path. Vercel is not the
+default deployment target for this project.
+
+## Local development
+
+Install dependencies:
+
+```bash
+npm ci
+```
+
+Start the development server:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Then open:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- `http://localhost:3000/` for the legacy lottery site
+- `http://localhost:3000/preview` for MT Marketplace
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Validation
 
-## Learn More
+```bash
+npx tsc --noEmit
+npm run lint
+npm run build
+```
 
-To learn more about Next.js, take a look at the following resources:
+## Deployment
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The repository contains Cloudflare OpenNext and Wrangler configuration, but
+deployment is a release decision. Do not deploy, merge to `main`, create paid
+services, or add secrets without the product owner's explicit approval.
+Environment files and credentials must never be committed to Git.
